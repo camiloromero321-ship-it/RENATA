@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RENATA | Web3 Institutional Infrastructure</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- 1. CORE SETUP --- */
+        * { box-sizing: border-box; }
+        
+        body {
+            background-color: #e2e8f0;
+            display: grid;
+            gap: 60px;
+            grid-template-columns: 1fr;
+            margin: 0;
+            min-height: 100vh;
+            padding: 60px 0;
+            place-items: center;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .slide-container {
+            align-items: center;
+            background-color: #F9F8F6; /* Bone White - Circolo Aesthetic */
+            border-radius: 4px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            height: 720px;
+            justify-content: center;
+            overflow: hidden;
+            padding: 60px 80px;
+            position: relative;
+            width: 1280px;
+        }
+
+        .slide-container::after {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.15); /* Subtle Gold border */
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* --- 2. TYPOGRAPHY --- */
+        h1, h2, h3, blockquote {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        p, li, .subtitle, .number-label, th, td {
+            font-family: 'Ubuntu', sans-serif;
+            font-weight: 300;
+            color: #4a4a4a;
+            margin: 0;
+        }
+
+        h1 { font-size: 65px; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; }
+        .slide-title { font-size: 48px; margin-bottom: 35px; text-align: left; width: 100%; color: #111; border-bottom: 1px solid rgba(212, 175, 55, 0.3); padding-bottom: 15px; }
+        h3 { font-size: 28px; margin-bottom: 15px; font-weight: 500; color: #111; }
+        p { font-size: 18px; line-height: 1.6; margin-bottom: 15px; }
+        
+        .subtitle {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: #d4af37; /* Gold */
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        /* --- 3. LAYOUTS --- */
+        .logo-lockup {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3.5rem;
+            margin-bottom: 3rem;
+        }
+        .logo-renata { 
+            height: 90px; 
+            object-fit: contain;
+            /* mix-blend-mode: multiply ensures white backgrounds in PNGs disappear on light backgrounds */
+            mix-blend-mode: multiply; 
+        }
+        .logo-circolo { height: 85px; opacity: 0.9; }
+        .lockup-divider { width: 1px; height: 60px; background-color: rgba(0,0,0,0.1); }
+
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; width: 100%; align-items: start; }
+        
+        .tiled-box {
+            background-color: #fff;
+            border: 1px solid rgba(0,0,0,0.04);
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.02);
+            height: 100%;
+        }
+
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: 12px; position: relative; padding-left: 25px; font-size: 17px; }
+        li::before { content: '—'; position: absolute; left: 0; color: #d4af37; }
+        li strong { color: #111; font-weight: 500; }
+
+        .highlight-text {
+            color: #111;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-style: italic;
+            line-height: 1.3;
+            margin-top: 20px;
+        }
+
+        /* Table */
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th { text-align: left; padding: 20px; background-color: #f1f0ec; font-family: 'Cormorant Garamond', serif; font-size: 20px; text-transform: uppercase; color: #111; }
+        td { padding: 20px; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 16px; }
+        .price { color: #d4af37; font-family: 'Cormorant Garamond', serif; font-size: 24px; text-align: right; }
+
+        .rev-stamp { position: absolute; bottom: 30px; right: 40px; font-size: 10px; color: #bbb; letter-spacing: 0.1em; }
+        .persistent-logo { position: absolute; top: 40px; right: 50px; height: 25px; opacity: 0.4; }
+
+        @media print {
+            body { background-color: #fff; gap: 0; padding: 0; }
+            .slide-container { box-shadow: none; page-break-after: always; height: 100vh; width: 100vw; border-radius: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1: Cover -->
+    <div class="slide-container">
+        <div class="logo-lockup">
+            <img src="https://www.ucaldas.edu.co/portal/wp-content/uploads/2018/12/renata-compressor.png" alt="RENATA Logo" class="logo-renata">
+            <div class="lockup-divider"></div>
+            <img src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="CIRCOLO Logo" class="logo-circolo">
+        </div>
+        <span class="subtitle">The Institutional Bridge</span>
+        <h1>Web3 Infrastructure</h1>
+        <h2 style="font-family: 'Ubuntu'; font-weight: 400; font-size: 24px; letter-spacing: 0.1em; color: #1a3c5a; margin-top: 10px;">For Governments, Academia & Institutions in LATAM</h2>
+        <div style="margin-top: 60px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.2em; color: #888;">
+            Estrategia de Posicionamiento 2026-2030
+        </div>
+        <div class="rev-stamp">DOC-REF: REN-W3-01 / CIRCOLO CURATED</div>
+    </div>
+
+    <!-- Slide 2: The Core Thesis -->
+    <div class="slide-container">
+        <img src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="CIRCOLO" class="persistent-logo">
+        <span class="subtitle">The Positioning</span>
+        <h2 class="slide-title">Un Puente de Legitimidad</h2>
+        <div class="two-column">
+            <div>
+                <p>RENATA no es un exchange, ni una fintech, ni una startup de crypto. <strong>RENATA es la capa de infraestructura neutral</strong> que permite a las instituciones adoptar la economía digital con soberanía.</p>
+                <div class="highlight-text">"La infraestructura Web3 que los gobiernos necesitan, operada por la red en la que ya confían."</div>
+            </div>
+            <div class="tiled-box">
+                <h3>El Ecosistema Único</h3>
+                <ul>
+                    <li><strong>Legitimidad:</strong> Respaldo de ministerios y universidades.</li>
+                    <li><strong>Alcance:</strong> Red troncal nacional y nodos de investigación.</li>
+                    <li><strong>Neutralidad:</strong> Operador técnico, no especulativo.</li>
+                    <li><strong>Global:</strong> Conectada a RedCLARA y redes mundiales.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Problems we solve -->
+    <div class="slide-container">
+        <img src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="CIRCOLO" class="persistent-logo">
+        <span class="subtitle">Mission Critical</span>
+        <h2 class="slide-title">De la Fricción a la Eficiencia</h2>
+        <div class="two-column">
+            <div class="tiled-box" style="border-left: 4px solid #cc000033;">
+                <h3>Estado Actual (Fricción)</h3>
+                <ul>
+                    <li>Pagos internacionales lentos y costosos.</li>
+                    <li>Burocracia en la trazabilidad de fondos.</li>
+                    <li>Sistemas de identidad fragmentados.</li>
+                    <li>Dependencia de rieles financieros obsoletos.</li>
+                </ul>
+            </div>
+            <div class="tiled-box" style="border-left: 4px solid #d4af37;">
+                <h3>Estado Web3 (Habilitado)</h3>
+                <ul>
+                    <li>Liquidación instantánea (Settlement T+0).</li>
+                    <li>Programabilidad de pagos vía Smart Contracts.</li>
+                    <li>Trazabilidad inmutable en tiempo real.</li>
+                    <li>Identidad digital soberana e interoperable.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Vertical 1 - Stablecoin Payment Rails -->
+    <div class="slide-container" style="background-color: #f0f2f5;">
+        <img src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="CIRCOLO" class="persistent-logo">
+        <span class="subtitle">Vertical 01</span>
+        <h2 class="slide-title">Stablecoin Payment Rails</h2>
+        <div class="two-column">
+            <div>
+                <h3>El Primer Movimiento Tangible</h3>
+                <p>Implementar rieles de pago institucionales utilizando <strong>USDC / EURC</strong> para eliminar el spread cambiario y las demoras de la red SWIFT en el ámbito académico y gubernamental.</p>
+                <p><strong>Aliados Estratégicos:</strong> Circle, Stellar, Bridge.</p>
+            </div>
+            <div class="tiled-box">
+                <h3>Casos de Uso Inmediatos</h3>
+                <ul>
+                    <li><strong>Grants:</strong> Desembolso de fondos de investigación globales.</li>
+                    <li><strong>Cross-border B2B:</strong> Pagos a proveedores internacionales.</li>
+                    <li><strong>Payroll:</strong> Pago a investigadores y consultores externos.</li>
+                    <li><strong>Treasury:</strong> Gestión de tesorería digital institucional.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Vertical 2 - Government Web3 Sandbox -->
+    <div class="slide-container">
+        <img src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="CIRCOLO" class="persistent-logo">
+        <span class="subtitle">Vertical 02</span>
+        <h2 class="slide-title">Government Web3 Sandbox</h2>
+        <div class="two-column">
+            <div class="tiled-box">
+                <h3>Laboratorio de Innovación Estatal</h3>
+                <p>Un entorno controlado operado por RENATA donde alcaldías, gobernaciones y ministerios pueden pilotear proyectos de activos digitales sin riesgo sistémico.</p>
+                <ul>
+                    <li>Tokenización de procesos públicos.</li>
+                    <li>Sistemas de votación inmutables.</li>
+                    <li>Gestión documental sobre registros on-chain.</li>
+                </ul>
+            </div>
+            <div>
+                <i class="fa-solid fa-microchip" style="font-size: 80px; color: #d4af37; margin-bottom: 30px;"></i>
+                <h3 style="font-style: italic;">"RENATA se convierte en el validador ético y técnico de la innovación estatal."</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Vertical 3 - National Sovereign Infrastructure -->
+    <div class="slide-container">
+        <img src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="CIRCOLO" class="persistent-logo">
+        <span class="subtitle">Vertical 03</span>
+        <h2 class="slide-title">Sovereign Web3 Backbone</h2>
+        <div class="two-column">
+            <div>
+                <h3>Infraestructura Soberana</h3>
+                <p>Garantizar que el Estado no dependa de infraestructura privada para sus procesos críticos. RENATA opera los nodos y validadores institucionales.</p>
+                <p><strong>Nodos Académicos:</strong> Una red de universidades operando como validadores de una infraestructura nacional permissioned.</p>
+            </div>
+            <div class="tiled-box">
+                <h3>Ecosistema de Protocolos</h3>
+                <ul>
+                    <li><strong>Ethereum:</strong> Estándar de identidad y smart contracts.</li>
+                    <li><strong>Solana:</strong> Rieles de pago de alta velocidad y bajo costo.</li>
+                    <li><strong>Avalanche:</strong> Subnets soberanas para entidades públicas.</li>
+                    <li><strong>Chainlink:</strong> Oráculos para datos gubernamentales.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Business Model -->
+    <div class="slide-container" style="background-color: #1a1a1a;">
+        <img src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="CIRCOLO" class="persistent-logo" style="filter: invert(1); opacity: 0.2;">
+        <span class="subtitle">The Model</span>
+        <h2 class="slide-title" style="color: #fff; border-bottom: 1px solid rgba(255,255,255,0.1);">Blockchain Infrastructure Operator</h2>
+        <div class="two-column">
+            <div style="color: #ccc;">
+                <p>RENATA monetiza a través de servicios de <strong>infraestructura administrada</strong> y <strong>consultoría estratégica</strong>, no mediante la especulación de activos.</p>
+                <div class="highlight-text" style="color: #d4af37;">"Neutralidad tecnológica como ventaja competitiva."</div>
+            </div>
+            <div class="tiled-box" style="background-color: #222; border: none;">
+                <h3 style="color: #fff;">Flujos de Valor</h3>
+                <ul style="color: #aaa;">
+                    <li>Fee por administración de rieles de pago.</li>
+                    <li>Suscripción al Sandbox Gubernamental.</li>
+                    <li>Housing y operación de nodos institucionales.</li>
+                    <li>Certificación Web3 para funcionarios públicos.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Execution Roadmap -->
+    <div class="slide-container">
+        <img src="https://uploads.onecompiler.io/44apkjp8s/44apkn28k/Circolo%20Logo%20without%20life-09.png" alt="CIRCOLO" class="persistent-logo">
+        <span class="subtitle">Implementation</span>
+        <h2 class="slide-title">Roadmap Estratégico 2026</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Fase</th>
+                    <th>Hito Clave</th>
+                    <th>Impacto</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Q1: Foundation</strong></td>
+                    <td>Alianzas con Circle (USDC) y Solana Foundation.</td>
+                    <td>Establecimiento de rieles legales y técnicos.</td>
+                </tr>
+                <tr>
+                    <td><strong>Q2: Pilot</strong></td>
+                    <td>Lanzamiento de pagos internacionales para 3 Universidades.</td>
+                    <td>Reducción de costos operativos en un 40%.</td>
+                </tr>
+                <tr>
+                    <td><strong>Q3: Sandbox</strong></td>
+                    <td>Apertura del Sandbox para entidades estatales.</td>
+                    <td>Primeros pilotos de tokenización de activos públicos.</td>
+                </tr>
+                <tr>
+                    <td><strong>Q4: Sovereign</strong></td>
+                    <td>Operación de la primera red de validadores institucionales.</td>
+                    <td>Independencia tecnológica para el Estado.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Slide 9: Conclusion -->
+    <div class="slide-container">
+        <div style="max-width: 800px; text-align: center;">
+            <span class="subtitle">Conclusion</span>
+            <h2 style="font-size: 55px; margin-bottom: 30px;">RENATA: La Capa de Confianza On-Chain</h2>
+            <p style="font-size: 20px; color: #333;">Latinoamérica tiene el talento y la adopción, pero le falta la <strong>infraestructura institucional</strong>. </p>
+            <p style="font-size: 20px; font-weight: 500;">Al convertirse en el operador Web3 de la región, RENATA no solo moderniza al Estado, sino que asegura que el futuro financiero sea abierto, transparente y soberano.</p>
+            <hr style="width: 60px; height: 2px; background-color: #d4af37; border: none; margin: 40px auto;">
+            <p style="font-family: 'Cormorant Garamond'; font-size: 18px; text-transform: uppercase; letter-spacing: 0.3em; color: #d4af37;">Curated by Circolo.</p>
+        </div>
+    </div>
+
+</body>
+</html>
